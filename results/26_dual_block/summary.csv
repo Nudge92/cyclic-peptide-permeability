@@ -1,0 +1,4 @@
+split,n_train,n_val,n_test,frac_test_with_nn_ge_threshold,nn_median,shared_skeletons,test_rows_sharing_a_train_skeleton
+dualblock_seed0,4803,1029,1029,0.0,0.835616409778595,0,0
+dualblock_seed1,4803,1029,1029,0.0,0.8349514603614807,0,0
+dualblock_seed2,4803,1029,1029,0.0,0.8374999761581421,0,0

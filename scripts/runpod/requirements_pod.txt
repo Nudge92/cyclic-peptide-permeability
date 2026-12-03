@@ -1,0 +1,27 @@
+# Exactly what this project imports, at the versions the local results were
+# measured with.  Built from an AST scan of src/, scripts/ and tests/ rather
+# than a pip freeze: the freeze of the local env carried 205 lines, including
+# packages belonging to other projects and one entry pointing at a conda build
+# directory (`packaging @ file:///home/conda/...`) that pip cannot install.
+#
+# rdkit is pinned exactly on purpose: its descriptor list has had 208, 210 and
+# 217 entries across releases and code that slices it to a fixed width keeps
+# running on the wrong version, returning different numbers silently.
+#
+# torch is installed separately from the cu124 index -- see setup_pod.sh --
+# because the +cu124 local version is not on PyPI.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+xgboost==3.3.0
+# not imported by any script, but src/cycpep/env.py records its version into
+# every artefact's provenance block; omitting it would write "MISSING" there
+# and make the pod's environment record differ from the local one.
+lightgbm==4.7.0
+rdkit==2026.3.4
+joblib==1.5.3
+matplotlib==3.11.0
+PyYAML==6.0.3
+psutil==7.2.2
+pytest==9.2.0

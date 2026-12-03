@@ -1,0 +1,9 @@
+split,model,vs,d_mae,d_mae_lo,d_mae_hi,n_groups,separated_seed_averaged
+neardup_component_seed0,train_with_censored,drop_censored,0.046473812150281235,0.027766985588697776,0.06558104289262537,652,True
+neardup_component_seed1,train_with_censored,drop_censored,0.1488277821166547,0.12837632368827054,0.16854882874435553,700,True
+neardup_component_seed2,train_with_censored,drop_censored,0.07984011526945656,0.057337579271272206,0.10157122742801275,668,True
+butina_cluster_seed0,train_with_censored,drop_censored,0.10741306995086625,0.07727681315164069,0.13775287864763439,582,True
+random_group_structure_seed0,train_with_censored,drop_censored,0.017272236595056334,0.008841939438937626,0.026345948639351684,557,True
+publication_holdout_2016_Furukawa,train_with_censored,drop_censored,-0.07715287445775221,-0.12090702040029114,-0.038416611154645515,411,True
+publication_holdout_2020_Townsend,train_with_censored,drop_censored,-0.002147885569030894,-0.013347169553847056,0.009378967857586136,254,False
+publication_holdout_2021_Kelly,train_with_censored,drop_censored,-0.028315512695278933,-0.09764308977109595,0.02496878921497237,181,False

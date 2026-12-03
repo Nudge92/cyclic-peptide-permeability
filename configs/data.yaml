@@ -1,0 +1,144 @@
+# Data contract — values here are VERIFIED against the source, see docs/DATA_REPORT.md
+# Any change to this file invalidates data/processed/* ; rerun scripts/01..04.
+
+source:
+  name: CycPeptMPDB
+  version: "1.2"                 # site "Update History": 27-Dec-2024
+  verified_on: "2026-11-29"
+  base_url: "http://cycpeptmpdb.com"   # https:// fails (SNI), www. returns 503
+  peptide_csv_url: "http://cycpeptmpdb.com/static//download/peptides/CycPeptMPDB_Peptide_All.csv"
+  monomer_csv_url: "http://cycpeptmpdb.com/static//download/monomers/CycPeptMPDB_Monomer_All.csv"
+  citation: >
+    Li, J.; Yanagisawa, K.; Sugita, M.; Fujie, T.; Ohue, M.; Akiyama, Y.
+    CycPeptMPDB: A Comprehensive Database of Membrane Permeability of Cyclic Peptides.
+    J. Chem. Inf. Model. 2023, 63(7), 2240-2250. doi:10.1021/acs.jcim.2c01573
+  license: >
+    No open license is declared. Site footer states "All rights reserved"; no
+    licence/terms-of-use statement exists on the home, download, usage or contact
+    pages (checked 2026-11-29). Download requires no login. Treated here as:
+    use for research with citation, NO redistribution. Raw files are git-ignored.
+  expected:
+    peptide_csv_sha256: "54e2be28199c0c3a8d6d0923192161d418eca8efd5c9b804e9bceae2faa52e51"
+    monomer_csv_sha256: "08b15b32cf099f434020f5401c963f5f030ed347991d724469c290bf60dc5b1d"
+    peptide_csv_bytes: 19068277   # == Content-Length served 2026-11-29, Last-Modified 2025-07-24
+    n_rows: 8466
+    n_cols: 247
+
+target:
+  column: "PAMPA"
+  definition: "log10(Papp / (cm s^-1))"
+  # Evidence for the log base and unit (NOT assumed):
+  #  1. site /usage/: "Search by the log scaled experimental permeability (cm/s)"
+  #  2. magnitude: observed range is about -8..-4 -> 1e-8..1e-4 cm/s, the normal PAMPA
+  #     window. Natural log would imply e^-6.6 = 1.4e-3 cm/s, physically impossible for PAMPA.
+  #  3. anchor: ID 1 = Cyclosporine A (2006_Rezai_1) = -6.60 (PAMPA)
+  direction: "higher = more permeable"
+  no_further_transform: true      # the column is ALREADY logged. Do not log again.
+  plausible_range: [-10.0, -3.0]
+
+# Columns that must never enter a feature matrix.
+exclude:
+  assay_readouts:                 # measured quantities / other assays -> leakage
+    - Permeability                # assay-MIXED column: PAMPA, else Caco2/MDCK/RRCK
+    - PAMPA
+    - Caco2
+    - MDCK
+    - RRCK
+    - T_PAMPA                     # PAMPA retention/incubation readout, r=+0.85 with target
+    - R_PAMAP                     # recovery % (sic, misspelled in source)
+    - R_Caco2
+    - R_MDCK
+    - R_RRCK
+    - EPSA                        # experimental chromatographic PSA, n=56
+    - PSA                         # n=70, provenance unclear
+    - _3DPSA                      # n=14, superseded by CHCl3_3DPSA / H2O_3DPSA
+  bookkeeping:
+    - ID
+    - Source
+    - Year
+    - Version
+    - Original_Name_in_Source_Literature
+    - Structurally_Unique_ID
+    - Same_Peptides_ID
+    - Same_Peptides_Source
+    - Same_Peptides_Permeability
+    - Same_Peptides_Assay
+    - Detection_Limit_1
+    - Detection_Limit_2
+    - SMILES
+    - HELM
+    - HELM_URL
+    - Sequence
+    - Sequence_LogP
+    - Sequence_TPSA
+    - "NULL"                      # all-empty column in the source CSV
+  unstable_descriptors:
+    - Ipc                         # overflows to ~1e30 on peptides; blows up linear models
+
+censoring:
+  # Censored values are stored as if they were measurements. They are REMOVED,
+  # not imputed. See docs/DATA_REPORT.md for counts.
+  flag_columns: [Detection_Limit_1, Detection_Limit_2]
+  sentinel_value: -10.0
+  policy: drop
+  # Declared 2026-11-29, before the analysis was run, as this file requires.
+  # The main cohort and every result already produced are unchanged: the policy is
+  # still `drop`. The analysis only asks what that choice costs.
+  #
+  # Method: the censored structures are added to the TRAIN fold only, at their
+  # stored detection-limit value, and the model is scored on the unchanged,
+  # uncensored test fold. Nothing censored ever enters a test fold, so the metric
+  # stays comparable with the main results, and the only question measured is
+  # whether discarding the low-permeability tail costs test accuracy.
+  # Implementation: scripts/13_censored_sensitivity.py
+  sensitivity_analysis:
+    declared: "2026-11-29"
+    design: censored_rows_in_train_only_at_limit_value
+    treats_limit_as_exact: true        # only inside this analysis, never in the cohort
+    test_folds_affected: false
+
+cohort:
+  require_target: true
+  drop_censored: true
+  dedup: structure                # one row per stereo-aware structure group
+  structure_key: inchikey_full    # verified against Structurally_Unique_ID
+  replicate_aggregation: mean     # across rows of the same structure group
+  report_replicate_conflicts: true
+
+three_d:
+  # CycPeptMPDB's own 3D: ONE conformer per solvent, heavy atoms only, IDs 1..7451.
+  available_in_csv: [CHCl3_3DPSA, H2O_3DPSA]
+  csv_coverage_rows: 7451
+  mol_url_pattern:
+    vacuum: "http://cycpeptmpdb.com/static//peptides/mol/CycPeptMPDB_ID_{id}.mol"
+    chcl3:  "http://cycpeptmpdb.com/static//peptides/mol_CHCl3/CycPeptMPDB_ID_{id}_CHCl3.mol"
+    h2o:    "http://cycpeptmpdb.com/static//peptides/mol_H2O/CycPeptMPDB_ID_{id}_H2O.mol"
+  measured_file_bytes: {vacuum: 7143, chcl3: 7149, h2o: 7147}   # ID 1, 85 heavy atoms
+  full_download_estimate_mb: 145  # 7451 ids x 3 solvents x ~6.5 kB
+  status: NOT_DOWNLOADED          # pilot of 5 files only; bulk needs user approval
+  cremp:
+    note: >
+      PRD names "CycPeptMPDB-4D". No dataset of that name exists (checked 2026-11-29).
+      The real ensemble dataset is CREMP-CycPeptMPDB (Grambow et al., Sci. Data 2024;
+      github.com/Genentech/cremp, Zenodo): 3,258 of these peptides (6-, 7-, 10-mers)
+      with ~8.7M CREST conformers. Large download -> needs approval before any use.
+    status: NOT_AUDITED
+
+splits:
+  proportions: [0.70, 0.15, 0.15]
+  seeds: [0, 1, 2]
+  group_level: structure          # groups never straddle train/val/test
+  butina_cutoff: 0.4              # Tanimoto distance cutoff for the cluster holdout
+  neardup_threshold: 0.9          # connected components above this Tanimoto are kept together
+  publication_holdout_min_n: 50   # sources large enough to be held out on their own
+  # Murcko scaffold splitting is NOT used: on this chemotype it does not separate
+  # train from test (measured elsewhere: 73% of test molecules keep a >=0.7 neighbour).
+
+features:
+  morgan:
+    radius: 2
+    n_bits: 2048
+    use_chirality: true           # non-negotiable: this dataset contains diastereomer pairs
+  rdkit_descriptors:
+    recompute_from_smiles: true   # do NOT trust the CSV's precomputed block (version unknown)
+    drop: [Ipc]

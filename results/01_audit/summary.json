@@ -1,0 +1,247 @@
+{
+  "assay_counts": {
+    "Caco2": 1332,
+    "MDCK": 64,
+    "PAMPA": 7298,
+    "Permeability(any)": 8466,
+    "RRCK": 186
+  },
+  "assay_paired_disagreement": [
+    {
+      "max_abs_diff": 4.83,
+      "mean_diff": 0.4648848683359375,
+      "n_paired": 256,
+      "other_assay": "Caco2",
+      "pearson_r": 0.6185875725061404,
+      "sd_diff": 1.2793545003572695
+    },
+    {
+      "max_abs_diff": 1.7299999999999995,
+      "mean_diff": 0.15564990460975597,
+      "n_paired": 41,
+      "other_assay": "MDCK",
+      "pearson_r": 0.6290440285153145,
+      "sd_diff": 0.6658079716097216
+    },
+    {
+      "max_abs_diff": 3.9000000000000004,
+      "mean_diff": 0.07256637168141589,
+      "n_paired": 113,
+      "other_assay": "RRCK",
+      "pearson_r": 0.5841653571021346,
+      "sd_diff": 0.7654209611629477
+    }
+  ],
+  "censoring": {
+    "n_at_sentinel": 271,
+    "n_below_minus8_after_removal": 87,
+    "n_detection_limit_flagged": 383,
+    "n_detection_limit_flagged_with_pampa": 372,
+    "n_sentinel_not_flagged": 1,
+    "n_union_with_pampa": 373
+  },
+  "cohort_funnel": {
+    "all entries": 8466,
+    "has PAMPA value": 7298,
+    "minus censored": 6925,
+    "minus unparseable": 6925,
+    "unique structures (InChIKey)": 6861
+  },
+  "config_source_version": "1.2",
+  "d_amino_acid_annotation": {
+    "mean_d_per_peptide": 2.0429955114575953,
+    "monomer_table_n_symbols": 385,
+    "n_rows_with_any_d": 6802
+  },
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "leakage_scan_top10": [
+    {
+      "column": "Permeability",
+      "excluded_as_assay_readout": true,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": 0.9957920800718687
+    },
+    {
+      "column": "T_PAMPA",
+      "excluded_as_assay_readout": true,
+      "n_nonnull": 5112,
+      "pearson_r_with_target": 0.8514000056736256
+    },
+    {
+      "column": "RRCK",
+      "excluded_as_assay_readout": true,
+      "n_nonnull": 106,
+      "pearson_r_with_target": 0.593967352872379
+    },
+    {
+      "column": "Caco2",
+      "excluded_as_assay_readout": true,
+      "n_nonnull": 222,
+      "pearson_r_with_target": 0.5915454506860226
+    },
+    {
+      "column": "fr_piperdine",
+      "excluded_as_assay_readout": false,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": 0.3708871449835328
+    },
+    {
+      "column": "fr_Al_OH",
+      "excluded_as_assay_readout": false,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": 0.35629142720075946
+    },
+    {
+      "column": "fr_Ndealkylation1",
+      "excluded_as_assay_readout": false,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": 0.3393413062374852
+    },
+    {
+      "column": "Year",
+      "excluded_as_assay_readout": false,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": -0.3122268132060615
+    },
+    {
+      "column": "SMR_VSA2",
+      "excluded_as_assay_readout": false,
+      "n_nonnull": 6925,
+      "pearson_r_with_target": 0.2766941434460949
+    },
+    {
+      "column": "R_PAMAP",
+      "excluded_as_assay_readout": true,
+      "n_nonnull": 2060,
+      "pearson_r_with_target": -0.260075849629951
+    }
+  ],
+  "nmethyl_annotation_check": {
+    "exact_agreement_frac": 0.8316796598157336,
+    "mean_smarts": 2.7650602409638556,
+    "mean_symbol": 2.563548310890621,
+    "n_compared": 8466,
+    "note": "symbol flag counts N-methyl monomers; SMARTS counts N-methyl amide matches in the structure. Disagreement is expected where a monomer is N-alkylated but not N-methylated, or methylated off the backbone.",
+    "pearson_r": 0.9771357983738478
+  },
+  "numeric_pathologies": [
+    {
+      "column": "Ipc",
+      "max_abs": 2.5100000000000003e+108,
+      "n_inf": 0,
+      "n_nan": 0
+    }
+  ],
+  "permeability_column_is_mixed": {
+    "of_those_filled_from": {
+      "Caco2": 1073,
+      "MDCK": 23,
+      "RRCK": 73
+    },
+    "rows_without_pampa_but_with_permeability": 1168
+  },
+  "publication_skew": {
+    "between_source_mean_spread_log": 3.3828571428571426,
+    "largest_share": 0.41386281588447654,
+    "largest_source": "2020_Townsend",
+    "median_within_source_sd_log": 0.6228961701021443,
+    "n_sources": 41,
+    "n_sources_ge_50": 9,
+    "top2_share": 0.6332129963898917,
+    "top5_share": 0.8828880866425992
+  },
+  "raw_checksums": {
+    "monomer_csv_sha256": "08b15b32cf099f434020f5401c963f5f030ed347991d724469c290bf60dc5b1d",
+    "peptide_csv_sha256": "54e2be28199c0c3a8d6d0923192161d418eca8efd5c9b804e9bceae2faa52e51"
+  },
+  "replicates": {
+    "max_spread_log": 2.7458733089999994,
+    "median_spread_log": 0.44499999999999984,
+    "n_spread_gt_1log": 15,
+    "n_structures_measured_more_than_once": 50,
+    "n_structures_with_target": 6861,
+    "p90_spread_log": 1.8176824535000002
+  },
+  "sequence": {
+    "len_matches_monomer_length": 8466,
+    "n_parse_fail": 0
+  },
+  "shape": {
+    "cols": 247,
+    "rows": 8466
+  },
+  "shape_matches_config": true,
+  "structure_key_agreement": {
+    "inchikeys_spanning_multiple_source_ids": 3,
+    "source_ids_spanning_multiple_inchikeys": 0
+  },
+  "structures": {
+    "n_parse_fail": 0,
+    "n_structurally_unique_id": 7991,
+    "n_unique_canonical_smiles": 7988,
+    "n_unique_inchikey": 7988,
+    "n_unique_inchikey_skeleton": 3214,
+    "n_with_stereo_marks": 8466
+  },
+  "target": {
+    "anchor_id1": {
+      "name": "Cyclosporine A",
+      "pampa": -6.6
+    },
+    "column": "PAMPA",
+    "definition": "log10(Papp / (cm s^-1))",
+    "implied_papp_if_ln": 0.0033795929693767124,
+    "implied_papp_if_log10": 2.0417379446695273e-06,
+    "max": -3.9,
+    "mean": -5.907566302975609,
+    "median": -5.69,
+    "min": -10.0,
+    "n_nonnull": 7298,
+    "n_null": 1168,
+    "outside_plausible_range": 0,
+    "std": 1.1188362317917488
+  },
+  "three_d_coverage": {
+    "CHCl3_3DPSA": {
+      "n_nonnull": 7451,
+      "n_nonnull_in_usable_cohort": 6607
+    },
+    "H2O_3DPSA": {
+      "n_nonnull": 7451,
+      "n_nonnull_in_usable_cohort": 6607
+    }
+  },
+  "three_d_coverage_by_version": [
+    {
+      "Version": 1.0,
+      "n": 7451,
+      "n_chcl3_3dpsa": 7451,
+      "n_h2o_3dpsa": 7451
+    },
+    {
+      "Version": 1.2,
+      "n": 1015,
+      "n_chcl3_3dpsa": 0,
+      "n_h2o_3dpsa": 0
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "by_pattern": {
+    "R1-R2": 4596,
+    "R1-R3": 744,
+    "R3-R2": 1521
+  },
+  "by_shape": {
+    "Circle": 4597,
+    "Lariat": 2264
+  },
+  "failures": [],
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba"
+  },
+  "monomers_per_peptide": {
+    "max": 15,
+    "median": 7.0,
+    "min": 2
+  },
+  "n_cohort": 6861,
+  "n_failed": 0,
+  "n_head_to_tail": 4596,
+  "n_sequences": 6861,
+  "n_structures_where_other_source_rows_disagree": 0,
+  "n_symbols_occurring_once": 79,
+  "n_with_tail": 2264,
+  "ring_size": {
+    "max": 14,
+    "min": 2
+  },
+  "rotations_total": 33374,
+  "top_20_monomers": [
+    [
+      "meL",
+      5648
+    ],
+    [
+      "L",
+      5607
+    ],
+    [
+      "dP",
+      4776
+    ],
+    [
+      "P",
+      4746
+    ],
+    [
+      "dL",
+      4244
+    ],
+    [
+      "Me_dL",
+      3744
+    ],
+    [
+      "F",
+      3655
+    ],
+    [
+      "meA",
+      2442
+    ],
+    [
+      "T",
+      2328
+    ],
+    [
+      "A",
+      1781
+    ],
+    [
+      "ac-",
+      1518
+    ],
+    [
+      "Me_dA",
+      1440
+    ],
+    [
+      "Bn_Gly",
+      1387
+    ],
+    [
+      "meF",
+      1239
+    ],
+    [
+      "bHph",
+      924
+    ],
+    [
+      "dA",
+      868
+    ],
+    [
+      "-pip",
+      744
+    ],
+    [
+      "Nle",
+      695
+    ],
+    [
+      "D",
+      672
+    ],
+    [
+      "Pr_Gly",
+      601
+    ]
+  ],
+  "vocabulary_size_full_cohort": 254
+}

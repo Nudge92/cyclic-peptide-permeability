@@ -1,0 +1,14 @@
+group,case,smiles,expected,ok,value,units,nn_similarity,refusals,flags,exception,ms
+normal,cohort peptide #1 (measurement withheld),<withheld: CycPeptMPDB structure>,prediction returned,True,-5.6458420753479,log10(Papp / cm s^-1),1.0,,,,27.1
+normal,cohort peptide #2 (measurement withheld),<withheld: CycPeptMPDB structure>,prediction returned,True,-5.10302209854126,log10(Papp / cm s^-1),1.0,,,,23.0
+normal,cohort peptide #3 (measurement withheld),<withheld: CycPeptMPDB structure>,prediction returned,True,-6.271612167358398,log10(Papp / cm s^-1),0.7833333611488342,,,,30.9
+invalid,unclosed bracket,C1CC(=O,rejected,False,,log10(Papp / cm s^-1),,RDKit cannot parse this SMILES.,,,0.1
+invalid,empty string,,rejected,False,,log10(Papp / cm s^-1),,SMILES parses to a molecule with no atoms (empty input).,,,0.0
+invalid,arbitrary text,not_a_smiles_at_all,rejected,False,,log10(Papp / cm s^-1),,RDKit cannot parse this SMILES.,,,0.1
+invalid,impossible valence,C(C)(C)(C)(C)C,rejected,False,,log10(Papp / cm s^-1),,RDKit cannot parse this SMILES.,,,3.2
+out_of_domain,contains silicon (element unseen in training),C[Si](C)(C)CC(=O)NCC(=O)O,rejected,False,,log10(Papp / cm s^-1),,"contains element(s) absent from the training set: Si. The fingerprint cannot represent them, so no prediction is given.",,,0.1
+out_of_domain,contains boron (element unseen in training),OB(O)c1ccccc1C(=O)NCC(=O)O,rejected,False,,log10(Papp / cm s^-1),,"contains element(s) absent from the training set: B. The fingerprint cannot represent them, so no prediction is given.",,,0.1
+out_of_domain,far below size range (aspirin),CC(=O)Oc1ccccc1C(=O)O,flagged,True,-6.206987380981445,log10(Papp / cm s^-1),0.159420296549797,,size outside the training range: 13 heavy atoms vs 25-122 seen in training | nearest training molecule is only 0.16 Tanimoto away; this is outside the chemistry the model was fitted on,,47.3
+out_of_domain,small molecule (caffeine),Cn1cnc2c1c(=O)n(C)c(=O)n2C,flagged,True,-6.205111026763916,log10(Papp / cm s^-1),0.1458333283662796,,size outside the training range: 14 heavy atoms vs 25-122 seen in training | nearest training molecule is only 0.15 Tanimoto away; this is outside the chemistry the model was fitted on,,33.0
+uncertainty,Prediction exposes no uncertainty field,,must be absent,True,,,,,,,0.0
+app,streamlit starts and answers /health,,HTTP 200,True,,,,,,,0.0

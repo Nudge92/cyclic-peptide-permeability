@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba",
+    "configs/data.yaml": "72f536ab9e1a98a73c8d354070cd1b704c3a729c1fc567e82ccfe28bc402ce87",
+    "configs/model.yaml": "001ae88d504f7fe0e10231ff82720e9704e58fbd48d3f7be6b47e6d485165cee",
+    "features_manifest.json": "d3aee8fc1f56a5b00f4e3c0906237ade0d17c86f89b6bdf9e858b125d985cf52",
+    "split_assignments.csv": "eb25a04583cff33a6036ba9a740c6c7a376151c49e800547af79ae64ff2fe068"
+  },
+  "models": [
+    "median",
+    "M1",
+    "M4-static",
+    "M4-water",
+    "M4-hexane",
+    "M4-delta",
+    "M4-ensemble"
+  ],
+  "n_runs": 57,
+  "noise_floor_log_units": 0.44,
+  "paired_only": true,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": [
+    "dualblock_seed0",
+    "dualblock_seed1",
+    "dualblock_seed2"
+  ]
+}

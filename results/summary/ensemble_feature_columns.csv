@@ -1,0 +1,65 @@
+column,prefix,meaning,quantity
+w4d::rg_mean,w4d::,water ensemble,rg_mean
+h4d::rg_mean,h4d::,hexane ensemble,rg_mean
+d4d::rg_mean,d4d::,hexane - water (solvent response),rg_mean
+w4d::rg_std,w4d::,water ensemble,rg_std
+h4d::rg_std,h4d::,hexane ensemble,rg_std
+d4d::rg_std,d4d::,hexane - water (solvent response),rg_std
+w4d::asphericity_mean,w4d::,water ensemble,asphericity_mean
+h4d::asphericity_mean,h4d::,hexane ensemble,asphericity_mean
+d4d::asphericity_mean,d4d::,hexane - water (solvent response),asphericity_mean
+w4d::asphericity_std,w4d::,water ensemble,asphericity_std
+h4d::asphericity_std,h4d::,hexane ensemble,asphericity_std
+d4d::asphericity_std,d4d::,hexane - water (solvent response),asphericity_std
+w4d::sasa_total_mean,w4d::,water ensemble,sasa_total_mean
+h4d::sasa_total_mean,h4d::,hexane ensemble,sasa_total_mean
+d4d::sasa_total_mean,d4d::,hexane - water (solvent response),sasa_total_mean
+w4d::sasa_total_std,w4d::,water ensemble,sasa_total_std
+h4d::sasa_total_std,h4d::,hexane ensemble,sasa_total_std
+d4d::sasa_total_std,d4d::,hexane - water (solvent response),sasa_total_std
+w4d::sasa_polar_mean,w4d::,water ensemble,sasa_polar_mean
+h4d::sasa_polar_mean,h4d::,hexane ensemble,sasa_polar_mean
+d4d::sasa_polar_mean,d4d::,hexane - water (solvent response),sasa_polar_mean
+w4d::sasa_polar_std,w4d::,water ensemble,sasa_polar_std
+h4d::sasa_polar_std,h4d::,hexane ensemble,sasa_polar_std
+d4d::sasa_polar_std,d4d::,hexane - water (solvent response),sasa_polar_std
+w4d::sasa_apolar_mean,w4d::,water ensemble,sasa_apolar_mean
+h4d::sasa_apolar_mean,h4d::,hexane ensemble,sasa_apolar_mean
+d4d::sasa_apolar_mean,d4d::,hexane - water (solvent response),sasa_apolar_mean
+w4d::frac_sasa_polar_mean,w4d::,water ensemble,frac_sasa_polar_mean
+h4d::frac_sasa_polar_mean,h4d::,hexane ensemble,frac_sasa_polar_mean
+d4d::frac_sasa_polar_mean,d4d::,hexane - water (solvent response),frac_sasa_polar_mean
+w4d::polar_shielding_ratio,w4d::,water ensemble,polar_shielding_ratio
+h4d::polar_shielding_ratio,h4d::,hexane ensemble,polar_shielding_ratio
+d4d::polar_shielding_ratio,d4d::,hexane - water (solvent response),polar_shielding_ratio
+w4d::rmsd_to_first_mean,w4d::,water ensemble,rmsd_to_first_mean
+h4d::rmsd_to_first_mean,h4d::,hexane ensemble,rmsd_to_first_mean
+d4d::rmsd_to_first_mean,d4d::,hexane - water (solvent response),rmsd_to_first_mean
+w4d::rmsd_to_first_max,w4d::,water ensemble,rmsd_to_first_max
+h4d::rmsd_to_first_max,h4d::,hexane ensemble,rmsd_to_first_max
+d4d::rmsd_to_first_max,d4d::,hexane - water (solvent response),rmsd_to_first_max
+w4d::rmsf_mean,w4d::,water ensemble,rmsf_mean
+h4d::rmsf_mean,h4d::,hexane ensemble,rmsf_mean
+d4d::rmsf_mean,d4d::,hexane - water (solvent response),rmsf_mean
+w4d::rmsf_max,w4d::,water ensemble,rmsf_max
+h4d::rmsf_max,h4d::,hexane ensemble,rmsf_max
+d4d::rmsf_max,d4d::,hexane - water (solvent response),rmsf_max
+w4d::conformational_variance,w4d::,water ensemble,conformational_variance
+h4d::conformational_variance,h4d::,hexane ensemble,conformational_variance
+d4d::conformational_variance,d4d::,hexane - water (solvent response),conformational_variance
+w4d::hbond_count_mean,w4d::,water ensemble,hbond_count_mean
+h4d::hbond_count_mean,h4d::,hexane ensemble,hbond_count_mean
+d4d::hbond_count_mean,d4d::,hexane - water (solvent response),hbond_count_mean
+w4d::hbond_count_std,w4d::,water ensemble,hbond_count_std
+h4d::hbond_count_std,h4d::,hexane ensemble,hbond_count_std
+d4d::hbond_count_std,d4d::,hexane - water (solvent response),hbond_count_std
+w4d::hbond_occupancy_max,w4d::,water ensemble,hbond_occupancy_max
+h4d::hbond_occupancy_max,h4d::,hexane ensemble,hbond_occupancy_max
+d4d::hbond_occupancy_max,d4d::,hexane - water (solvent response),hbond_occupancy_max
+w4d::hbond_occupancy_mean_over_pairs,w4d::,water ensemble,hbond_occupancy_mean_over_pairs
+h4d::hbond_occupancy_mean_over_pairs,h4d::,hexane ensemble,hbond_occupancy_mean_over_pairs
+d4d::hbond_occupancy_mean_over_pairs,d4d::,hexane - water (solvent response),hbond_occupancy_mean_over_pairs
+w4d::n_persistent_hbonds,w4d::,water ensemble,n_persistent_hbonds
+h4d::n_persistent_hbonds,h4d::,hexane ensemble,n_persistent_hbonds
+d4d::n_persistent_hbonds,d4d::,hexane - water (solvent response),n_persistent_hbonds
+m4d::n_donors,m4d::,solvent-independent,n_donors

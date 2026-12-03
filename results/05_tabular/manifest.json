@@ -1,0 +1,64 @@
+{
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba",
+    "configs/data.yaml": "d0e6cd6825aa23e25c607cf4246b6c1544b02c509e24fea4911d76a8ffa8e6a8",
+    "configs/model.yaml": "bb7518222e5feb4dcb1de7159426d5f237d3f55c8a3c5ca103135eb5105f5d59",
+    "features_manifest.json": "d3aee8fc1f56a5b00f4e3c0906237ade0d17c86f89b6bdf9e858b125d985cf52",
+    "split_assignments.csv": "3f190d08a6e16a14abc33575a2e02a4c23a42add1d11900d9a9d4e351a401379"
+  },
+  "models": [
+    "median",
+    "M0",
+    "M1"
+  ],
+  "n_runs": 140,
+  "noise_floor_log_units": 0.44,
+  "paired_only": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": [
+    "butina_cluster_seed0",
+    "butina_cluster_seed1",
+    "butina_cluster_seed2",
+    "neardup_component_seed0",
+    "neardup_component_seed1",
+    "neardup_component_seed2",
+    "publication_holdout_2013_CHUGAI",
+    "publication_holdout_2016_Furukawa",
+    "publication_holdout_2018_Naylor",
+    "publication_holdout_2020_Townsend",
+    "publication_holdout_2021_Kelly",
+    "publication_holdout_2022_Bhardwaj",
+    "publication_holdout_2022_Taechalertpaisarn",
+    "publication_holdout_2024_Faris",
+    "random_group_skeleton_seed0",
+    "random_group_skeleton_seed1",
+    "random_group_skeleton_seed2",
+    "random_group_structure_seed0",
+    "random_group_structure_seed1",
+    "random_group_structure_seed2"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "fusion_fitted_on": "validation fold (branch outputs are out-of-sample there); NOT inner k-fold out-of-fold",
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba",
+    "configs/model.yaml": "001ae88d504f7fe0e10231ff82720e9704e58fbd48d3f7be6b47e6d485165cee",
+    "sequences.csv": "efd77b18e766067933153ef019d25d50a7f4de1b88e2b611c76ff527d06457a1",
+    "split_assignments.csv": "3f190d08a6e16a14abc33575a2e02a4c23a42add1d11900d9a9d4e351a401379"
+  },
+  "m5_config": {
+    "alpha": 1.0,
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "lr": 0.001,
+    "max_iter": 2000,
+    "n_iter_no_change": 25,
+    "validation_fraction": 0.3
+  },
+  "missing_modality_policy": "3D columns zeroed with a missing_3d indicator; no cross-molecule imputation",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": [
+    "neardup_component_seed0",
+    "neardup_component_seed1",
+    "neardup_component_seed2",
+    "publication_holdout_2013_CHUGAI",
+    "publication_holdout_2016_Furukawa",
+    "publication_holdout_2018_Naylor",
+    "publication_holdout_2020_Townsend",
+    "publication_holdout_2021_Kelly",
+    "publication_holdout_2022_Bhardwaj",
+    "publication_holdout_2022_Taechalertpaisarn",
+    "publication_holdout_2024_Faris"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "blocks_not_recomputable_from_smiles": [],
+  "feature_blocks": [
+    "rdkit2d",
+    "morgan_chiral"
+  ],
+  "input": {
+    "smiles": "one molecule, isomeric SMILES; stereochemistry is used by the model and must be correct"
+  },
+  "n_features": 2264,
+  "output": {
+    "name": "PAMPA permeability",
+    "transform": "none -- the training target is already a log10",
+    "units": "log10(Papp / cm s^-1)"
+  },
+  "recompute_from_smiles": true,
+  "requires": {
+    "descriptor_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "n_descriptors": 217,
+    "rdkit": "2026.03.4"
+  }
+}

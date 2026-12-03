@@ -1,0 +1,16 @@
+# Pins for any later pip install into this venv.
+#
+# The venv is --system-site-packages over a conda environment, so an unconstrained
+# pip install can shadow a conda package with a newer one -- numpy 2.x over 1.26.4,
+# for instance -- and every compiled package (rdkit, sklearn, xgboost) would then
+# be running against an ABI it was not built for. The environment gate in
+# src/cycpep/env.py would catch the descriptor-list change, but not before a lot of
+# confusing failures. These pins make pip fail loudly instead.
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.9.0
+scipy==1.17.1
+xgboost==3.3.0
+lightgbm==4.7.0
+torch==2.6.0+cu124
+matplotlib==3.11.0

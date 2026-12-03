@@ -1,0 +1,19 @@
+{
+  "alphas": [
+    0.1,
+    0.2
+  ],
+  "arms": [
+    "M0",
+    "M1"
+  ],
+  "calibrated_splits": 12,
+  "declared": "2026-11-30",
+  "method": "split_conformal_absolute_residual",
+  "tolerance": 0.03,
+  "transfer_coverage_mean": 0.6030132952025172,
+  "transfer_coverage_min": 0.019002375296912115,
+  "transfer_splits": 8,
+  "transfer_worst_split": "publication_holdout_2013_CHUGAI",
+  "within_tolerance_fraction": 1.0
+}

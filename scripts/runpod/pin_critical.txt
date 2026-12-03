@@ -1,0 +1,14 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "torch": "2.6.0+cu124",
+  "torch_cuda_build": "12.4",
+  "rdkit_descList_len": 217,
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "sklearn": "1.9.0",
+  "xgboost": "3.3.0",
+  "lightgbm": "4.7.0",
+  "rdkit": "2026.03.4"
+}

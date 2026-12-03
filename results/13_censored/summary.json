@@ -1,0 +1,55 @@
+{
+  "censored_target_median": -10.0,
+  "cohort_train_target_median": -5.66,
+  "declaration": {
+    "declared": "2026-11-29",
+    "design": "censored_rows_in_train_only_at_limit_value",
+    "test_folds_affected": "False",
+    "treats_limit_as_exact": "True"
+  },
+  "eligibility_filters": "censored rows join train only if they are not from the held-out publication, their skeleton is absent from test, and their nearest test neighbour is below 0.9 Tanimoto",
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "inputs_sha256": {
+    "configs/data.yaml": "72f536ab9e1a98a73c8d354070cd1b704c3a729c1fc567e82ccfe28bc402ce87",
+    "configs/model.yaml": "001ae88d504f7fe0e10231ff82720e9704e58fbd48d3f7be6b47e6d485165cee"
+  },
+  "n_at_sentinel": 269,
+  "n_censored_candidates": 366,
+  "n_censored_raw": 373,
+  "n_splits_where_adding_censored_helped_and_separated": 1,
+  "n_splits_where_it_hurt_and_separated": 5,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": [
+    "neardup_component_seed0",
+    "neardup_component_seed1",
+    "neardup_component_seed2",
+    "butina_cluster_seed0",
+    "random_group_structure_seed0",
+    "publication_holdout_2016_Furukawa",
+    "publication_holdout_2020_Townsend",
+    "publication_holdout_2021_Kelly"
+  ]
+}

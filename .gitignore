@@ -1,0 +1,43 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: CycPeptMPDB carries no redistribution grant (see DATA_LICENSE.md)
+data/
+*.sdf
+*.mol
+*.pdb
+*.dcd
+*.xtc
+*.trr
+
+# Model weights and the applicability-domain fingerprint reference
+# (metadata under artifacts/ is published deliberately; these are not)
+*.joblib
+*.pkl
+*.pt
+*.pth
+artifacts/**/ad_reference.npz
+
+# Per-molecule predictions hold raw measurements
+predictions*.csv
+
+# Credentials
+*.pem
+*.key
+.env
+.env.*
+secrets.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

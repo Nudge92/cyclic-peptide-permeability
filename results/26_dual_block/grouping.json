@@ -1,0 +1,11 @@
+{
+  "rule": "connected components of (Tanimoto >= 0.9) OR (same InChIKey skeleton)",
+  "threshold": 0.9,
+  "n_groups_union": 1226,
+  "largest_group": 1113,
+  "largest_group_share": 0.16222125054656755,
+  "n_groups_neardup_only": 1741,
+  "largest_neardup_group": 264,
+  "n_skeletons": 2384,
+  "why": "the near-duplicate split alone left 312 of 1,029 test rows sharing a skeleton with train on neardup_component_seed0"
+}

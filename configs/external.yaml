@@ -1,0 +1,51 @@
+# Published results from other work on this dataset.
+#
+# EXPERIMENTS.md: "External CycPeptMP comparison: retrain on same splits if
+# feasible; published metrics otherwise separate."
+#
+# Retraining is NOT feasible here: it would require downloading the CycPeptMP
+# code and its augmented training pipeline, which this project has no approval
+# for. So these numbers are recorded separately, with the split each was measured
+# on, and the report states that they are not comparable with ours. They are
+# transcribed from the literature, not measured by this project -- the only
+# hand-entered numbers anywhere in the results.
+
+comparable: false
+reason: >
+  Every number below was measured on a different test protocol than ours. The
+  decisive difference is the split: CycPeptMP holds out 5% of molecules selected
+  by Kennard-Stone, which is a diversity-spread sample and not a grouped split,
+  so near-duplicates of test molecules remain in its training set. Our own
+  random-structure split is the only one of ours in a similar regime, and even
+  there the cohort size, the target filtering and the data augmentation differ.
+  A smaller MAE on our side is therefore not evidence of a better model.
+
+external:
+  - name: CycPeptMP
+    citation: >
+      Li, J.; Yanagisawa, K.; Akiyama, Y. CycPeptMP: enhancing membrane
+      permeability prediction of cyclic peptides with multi-level molecular
+      features and data augmentation. Briefings in Bioinformatics 2024, 25(5),
+      bbae417.
+    url: https://academic.oup.com/bib/article/25/5/bbae417/7743192
+    reported:
+      mae: 0.355
+      correlation_r: 0.883
+    test_set: "5% of all data (344 peptides) selected by Kennard-Stone sampling"
+    notes: >
+      The journal version reports MAE 0.355 and R 0.883 for the fusion model, and
+      traditional ML baselines at MAE 0.418-0.488. The earlier bioRxiv preprint
+      reported RMSE and R over three repeated runs rather than MAE, so the MAE
+      figure should be attributed to the journal version. Uses data augmentation,
+      which our arms do not.
+
+  - name: "Systematic benchmarking of 13 AI methods"
+    citation: >
+      Systematic benchmarking of 13 AI methods for predicting cyclic peptide
+      membrane permeability, 2025.
+    url: https://pubmed.ncbi.nlm.nih.gov/40877984/
+    reported: {}
+    test_set: unread
+    notes: >
+      Listed as a pointer only. Not read in full, so no numbers are quoted from
+      it and nothing in our report rests on it.

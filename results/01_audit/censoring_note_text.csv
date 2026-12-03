@@ -1,0 +1,26 @@
+Detection_Limit_1,n
+0 (x 10^-6 cm/s) is the value described in the original paper (permeability was set to -10 by CycPeptMPDB),249
+"Although it was not mentioned in the text, it may be -7 (by CycPeptMPDB)",36
+"there was no value in original paper (since %T>100, permeability was set to -4 by CycPeptMPDB)",15
+< -7.0,8
+permeability values could not be determined due to poor sample solubility (permeability was set to -10 by CycPeptMPDB),5
+< -6.5,4
+< -6.46,4
+there was no value (n/a) described in the original paper (permeability was set to -10 by CycPeptMPDB),4
+< -8,3
+< 10.14 (was undetected in the acceptor well over 16 h) (permeability was set to -10 by CycPeptMPDB),3
+the compound was not detected in the acceptor wells,3
+< -7.8,3
+Could not be detected by LC/MS in the acceptor well of the PAMPA assay after 72 h. An upper limit logPe value of -8.1 was set according to the detection limit of the LC/MS.,2
+<0.004 (10^-6 cm/s),2
+< -6.0,2
+< -6.7,2
+< -7,2
+permeability -10 is the value described in the original paper,2
+< -6.9,2
+BLOD is the value described in the original paper (permeability was set to -10 by CycPeptMPDB),2
+permeability assay was not tested due to low aqueous solubility (permeability was set to -10 by CycPeptMPDB),2
+< -7.03,1
+was insoluble and could not be tested for permeability (permeability was set to -10 by CycPeptMPDB),1
+Poor recovery (permeability was set to -10 by CycPeptMPDB),1
+a low permeability at pH = 6.8 of <-6.55 logPe was measured in the PAMPA assay,1

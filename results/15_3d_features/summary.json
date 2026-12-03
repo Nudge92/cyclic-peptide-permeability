@@ -1,0 +1,138 @@
+{
+  "block": "solvent3d_geom",
+  "caveats": [
+    "SASA is computed on heavy atoms only and is therefore systematically smaller than an all-atom SASA; only differences between solvents and rankings across molecules are meaningful.",
+    "SASA uses a deterministic 256-point golden-spiral sphere, so the same input always gives the same number."
+  ],
+  "columns": [
+    "asphericity_chcl3",
+    "asphericity_h2o",
+    "d_asphericity",
+    "d_frac_sasa_polar",
+    "d_n_polar_contacts",
+    "d_n_polar_contacts_per_polar_atom",
+    "d_r_principal_1",
+    "d_r_principal_2",
+    "d_r_principal_3",
+    "d_rg",
+    "d_sasa_apolar",
+    "d_sasa_polar",
+    "d_sasa_total",
+    "frac_sasa_polar_chcl3",
+    "frac_sasa_polar_h2o",
+    "n_polar_contacts_chcl3",
+    "n_polar_contacts_h2o",
+    "n_polar_contacts_per_polar_atom_chcl3",
+    "n_polar_contacts_per_polar_atom_h2o",
+    "r_principal_1_chcl3",
+    "r_principal_1_h2o",
+    "r_principal_2_chcl3",
+    "r_principal_2_h2o",
+    "r_principal_3_chcl3",
+    "r_principal_3_h2o",
+    "rg_chcl3",
+    "rg_h2o",
+    "sasa_apolar_chcl3",
+    "sasa_apolar_h2o",
+    "sasa_polar_chcl3",
+    "sasa_polar_h2o",
+    "sasa_total_chcl3",
+    "sasa_total_h2o"
+  ],
+  "dropped_columns": [
+    "d_n_atoms",
+    "n_atoms_chcl3",
+    "n_atoms_h2o"
+  ],
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba"
+  },
+  "missing_is_random": false,
+  "missing_reasons": {},
+  "n_columns": 33,
+  "n_rows": 6861,
+  "n_rows_complete": 6560,
+  "not_computable": {
+    "ensemble_variability": "needs more than one conformer per solvent; the database provides exactly one",
+    "hbond_occupancy": "needs hydrogen positions and an ensemble; the n_polar_contacts features are a geometric proxy for opportunity, not an occupancy"
+  },
+  "seconds": 55.7,
+  "solvent_differences": {
+    "d_asphericity": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.2589503255426515,
+      "p95_abs": 3.672134019721211
+    },
+    "d_frac_sasa_polar": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.0031187588596069404,
+      "p95_abs": 0.029247826301313944
+    },
+    "d_n_polar_contacts": {
+      "frac_exactly_zero": 0.4375,
+      "median_abs": 1.0,
+      "p95_abs": 4.049999999999272
+    },
+    "d_n_polar_contacts_per_polar_atom": {
+      "frac_exactly_zero": 0.4375,
+      "median_abs": 0.04999999999999993,
+      "p95_abs": 0.2608695652173913
+    },
+    "d_r_principal_1": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.03152723600438345,
+      "p95_abs": 0.39448287749113053
+    },
+    "d_r_principal_2": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.025227360094694617,
+      "p95_abs": 0.2784843330264133
+    },
+    "d_r_principal_3": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.01978389996798613,
+      "p95_abs": 0.29852985678393257
+    },
+    "d_rg": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 0.028890385689792186,
+      "p95_abs": 0.24598722260883313
+    },
+    "d_sasa_apolar": {
+      "frac_exactly_zero": 0.005335365853658537,
+      "median_abs": 9.43459543781205,
+      "p95_abs": 56.13584285498053
+    },
+    "d_sasa_polar": {
+      "frac_exactly_zero": 0.004725609756097561,
+      "median_abs": 2.938415057457348,
+      "p95_abs": 29.854735628641333
+    },
+    "d_sasa_total": {
+      "frac_exactly_zero": 0.0,
+      "median_abs": 10.072537550400568,
+      "p95_abs": 52.075942788355356
+    }
+  },
+  "source": "CycPeptMPDB per-solvent .mol files (heavy atoms only, ONE minimum-energy conformer per solvent)"
+}

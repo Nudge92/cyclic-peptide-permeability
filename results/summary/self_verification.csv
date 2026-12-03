@@ -1,0 +1,16 @@
+check,result,detail
+1. metrics agree with recomputed predictions,PASS,"2,050 runs; in-memory float64 2.842e-14, CSV round-trip 2.243e-07 (2,050 runs); 0 n mismatches"
+2a. train/test skeleton overlap in scaffold-blocked splits,PASS,all 6 guaranteed splits have zero overlap
+2b. overlap in splits that do not guarantee blocking (recorded?),PASS,10 splits do overlap - by design; recorded as a column in split_manifest.csv
+2c. is any structure assigned to both train and test,PASS,none (each structure has a single split assignment)
+3. comparable conditions per model (same tag = same evaluation rows),PASS,every matched and pod tag has identical n across arms
+4a. are the M4 arms declared and do they use 3D blocks,PASS,"declared ['M4', 'M4-all3d', 'M4-delta', 'M4-ensemble', 'M4-hexane', 'M4-static', 'M4-summary', 'M4-water', 'M4geom']; using 3D blocks ['M4', 'M4-all3d', 'M4-delta', 'M4-ensemble', 'M4-hexane', 'M4-static', 'M4-summary', 'M4-water', 'M4geom']"
+4b. were the M4 arms actually run,PASS,"M4 arms present in metrics: ['M4', 'M4-all3d', 'M4-delta', 'M4-ensemble', 'M4-hexane', 'M4-static', 'M4-summary', 'M4-water', 'M4geom']"
+4c. were the 4 fusion heads and 2 negative controls run,PASS,"fusion heads ['branch_mean', 'feat_fusion', 'mlp_fusion', 'stack']; controls ['feat_fusion_oofembed_CONTROL', 'mlp_fusion_oofembed_CONTROL']"
+4d. does the final M5 adjudication include the M4 branch,PASS,M4 ran as an M5 OOF branch and is included in the adjudication
+5. numbers quoted in the reports vs results/ (sample),PASS,6 of 6 match
+6a. generation-1 outputs preserved,PASS,"generation-1 results, the v1 package and the frozen copies all exist"
+6b. generation labelling,PASS,"{'G2_3D4D_extension': 1291, 'G1_baseline': 807}"
+6c. sha256 of the frozen M3 outputs,PASS,"exit code 0 (judged by exit code, not by message text, because of locale)"
+7. test suite,PASS,"160 passed, 4 warnings in 37.11s"
+8. FILE_MANIFEST.csv,PASS,156 files generated; 3 not generated; 65.9 MiB

@@ -1,0 +1,98 @@
+# Model configuration. Frozen before any test row was read.
+#
+# EXPERIMENTS.md requires that the M0 -> M1 -> M4 ablations "hold algorithm and
+# tuning budget fixed". The budget here is zero: no hyperparameter search was run.
+# One a-priori XGBoost configuration is used for every tabular arm, so an arm
+# differs from another only in which feature blocks it sees. That is a weaker
+# absolute score than a tuned model would give and a cleaner comparison between
+# arms; the trade-off is stated in the report rather than hidden.
+#
+# Changing anything in this file invalidates results/05_tabular/. The training
+# script records this file's sha256 next to every metric.
+
+frozen: 2026-11-29
+
+xgboost:
+  # fixed structure
+  n_estimators: 2000          # upper bound; early stopping decides the real count
+  early_stopping_rounds: 50   # on the validation fold only
+  learning_rate: 0.05
+  max_depth: 6
+  min_child_weight: 5.0
+  subsample: 0.8
+  colsample_bytree: 0.5
+  reg_lambda: 1.0
+  reg_alpha: 0.0
+  objective: "reg:squarederror"
+  eval_metric: "mae"          # the primary metric of EXPERIMENTS.md
+  tree_method: "hist"
+  device: "cpu"               # 2k features x ~5k rows: CPU hist is not the bottleneck
+  n_jobs: 16
+
+baseline:
+  # the no-skill reference every model must beat first
+  how: median
+
+# M2: monomer Transformer. Sized for the data, not for the GPU: 6.8k peptides of
+# 2-15 monomers over a 254-symbol vocabulary does not support a large model, and
+# the 8 GiB card is not the binding constraint here.
+m2:
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  d_ff: 256
+  dropout: 0.1
+  max_len: 18              # longest peptide is 15 monomers + pattern token
+  batch_size: 64
+  epochs: 300
+  patience: 30             # early stopping on validation MAE
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  loss: l1                 # matches the primary metric
+  standardise_target: true # mean/sd fitted on train rows only
+  rotation_augmentation: true
+  # Only head-to-tail circles may be rotated; a lariat's tail anchors the ring.
+  # See src/cycpep/helm.py. 4,596 of 6,861 cohort structures are rotatable.
+  test_time_rotation_averaging: true
+  min_symbol_count: 1      # vocabulary = symbols seen in train rows, >= this count
+
+seeds: [0, 1, 2]              # model seeds, independent of the split seeds
+
+# M3: D-MPNN. Sizes follow the published Chemprop defaults so the architecture is
+# recognisable, but this is our own implementation (src/cycpep/dmpnn.py), not the
+# chemprop package, and numbers are not interchangeable with published ones.
+m3:
+  hidden: 300
+  depth: 3
+  dropout: 0.0
+  ffn_layers: 2
+  ffn_hidden: 300
+  batch_size: 50
+  epochs: 80
+  patience: 15
+  lr: 1.0e-3
+  weight_decay: 0.0
+  loss: l1
+  standardise_target: true
+  include_stereo: true     # M3-nostereo is the ablation; see src/cycpep/dmpnn.py
+
+# M5: the late-fusion head over the branch outputs. Deliberately small -- it is
+# fitted on the validation fold (~1,000 rows), which is the only place the
+# branches' outputs are out-of-sample, so capacity here buys overfitting.
+m5:
+  hidden_layers: [64, 32]
+  alpha: 1.0               # L2; strong on purpose given the small fitting set
+  lr: 1.0e-3
+  max_iter: 2000
+  validation_fraction: 0.3 # of the fusion fit set, for early stopping
+  n_iter_no_change: 25
+
+evaluation:
+  primary: mae
+  secondary: [rmse, r2, spearman]
+  bootstrap:
+    n_resamples: 2000
+    group_level: skeleton     # resample InChIKey-skeleton groups, not rows
+    min_groups: 20            # below this, report point estimates without a CI
+    seed: 20261129
+  noise_floor_log_units: 0.44 # measured replicate spread; see docs/DATA_REPORT.md

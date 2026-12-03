@@ -1,0 +1,4 @@
+host,note,queue_log_lines,source
+runpod_shard_A,RTX 2000 Ada / SECURE,206,results/32_m3_pod/A/pod_queue.log
+runpod_shard_B,RTX 2000 Ada / SECURE,188,results/32_m3_pod/B/pod_queue.log
+runpod_shard_C,RTX 2000 Ada / SECURE,168,results/32_m3_pod/C/pod_queue.log

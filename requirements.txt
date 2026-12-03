@@ -1,0 +1,19 @@
+# Versions measured in this venv on 2026-11-29 (see results/00_env/environment.json).
+# The venv is created with --system-site-packages from the conda env `admet`, so
+# these are the versions actually imported, not a resolved install plan. To build a
+# standalone venv instead: python -m venv .venv && pip install -r this file.
+# NOTE rdkit is pinned exactly: the descriptor list changes between releases and
+# every artefact records its hash (see src/cycpep/env.py).
+rdkit==2026.3.4
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.9.0
+scipy==1.17.1
+xgboost==3.3.0
+lightgbm==4.7.0
+PyYAML==6.0.3
+matplotlib==3.11.0
+pytest==9.2.0
+# stage 3+ only, not needed for the data/feature stages:
+# torch==2.6.0+cu124
+# chemprop   (not installed -- see STATUS.md, needs approval)

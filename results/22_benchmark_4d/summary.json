@@ -1,0 +1,48 @@
+{
+  "measured_on": "2026-11-30T17:27:27",
+  "machine": {
+    "physical_cores": 8,
+    "logical_cpus": 16,
+    "load_average": [
+      2.1953125,
+      5.298828125,
+      6.94677734375
+    ],
+    "ram_total_gib": 30.5,
+    "ram_available_gib": 20.7,
+    "disk_free_gib": 334.4
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_total_mib": 7797,
+    "vram_free_mib": 6428,
+    "vram_peak_alloc_mib": 1674
+  },
+  "settings": {
+    "use_gpu": true,
+    "sasa_stride": 1,
+    "sasa_points": 256
+  },
+  "sample": {
+    "n_files": 40,
+    "atoms_min": 66,
+    "atoms_max": 167,
+    "seconds_median": 0.15389931201934814,
+    "seconds_mean": 0.17078314423561097,
+    "seconds_min": 0.09729599952697754,
+    "seconds_max": 0.25322699546813965,
+    "wall_seconds": 6.831485748291016,
+    "rss_growth_mib": 11.3
+  },
+  "projection_full_archive": {
+    "n_trajectory_files": 10320,
+    "model": "seconds ~ a + b * n_atoms^2, fitted on the sample",
+    "coefficients": [
+      0.03700221363938411,
+      7.800057464895577e-06
+    ],
+    "serial_seconds": 1770.9074644175248,
+    "serial_hours": 0.49191874011597914,
+    "note": "one process only; the GPU is the shared resource so running several extractors at once would not multiply throughput"
+  }
+}

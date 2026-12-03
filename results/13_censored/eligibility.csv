@@ -1,0 +1,9 @@
+split,n_eligible,n_candidates,held_out_source,skeleton_in_test,near_test
+neardup_component_seed0,239,366,0,110,17
+neardup_component_seed1,263,366,0,92,11
+neardup_component_seed2,266,366,0,87,13
+butina_cluster_seed0,281,366,0,62,23
+random_group_structure_seed0,151,366,0,208,7
+publication_holdout_2016_Furukawa,358,366,8,0,0
+publication_holdout_2020_Townsend,146,366,220,0,0
+publication_holdout_2021_Kelly,366,366,0,0,0

@@ -1,0 +1,10 @@
+{
+  "best_iteration": null,
+  "config": "model.yaml",
+  "early_stopping": false,
+  "n_estimators_cap": 676,
+  "n_features": 2264,
+  "seed": 0,
+  "train_rows": 5832,
+  "val_rows": 0
+}

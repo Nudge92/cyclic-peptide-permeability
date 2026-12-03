@@ -1,0 +1,43 @@
+# Prediction intervals: the one optional item in EXPERIMENTS.md.
+#
+# Declared 2026-11-30, before any coverage number was computed, because the whole
+# point of a coverage check is that the target was fixed first.
+#
+# "Uncertainty optional: calibrate on held-out validation data and evaluate
+#  empirical coverage; no unsupported confidence labels."  -- EXPERIMENTS.md
+
+declared: "2026-11-30"
+method: split_conformal_absolute_residual
+rationale: >
+  The cheapest method that comes with a coverage guarantee under exchangeability,
+  and the only one that can be evaluated honestly here: it needs no refitting, so
+  it reuses the stored validation predictions from the frozen configuration. A
+  per-molecule standard deviation from an ensemble is deliberately NOT used, since
+  that number has no coverage interpretation.
+alphas: [0.1, 0.2]
+arms: [M0, M1]
+calibration_fold: val           # never train, never test
+quantile: "ceil((n+1)*(1-alpha))/n empirical quantile of |y_val - p_val|"
+
+coverage:
+  all_rows: true
+  one_per_skeleton_group: true   # near-duplicates otherwise count many times
+  group_pick_seed: 20261130
+
+transfer_test:
+  why: >
+    The publication-holdout splits have no validation fold at all (train is every
+    other publication, test is the held-out one), so there is nothing to calibrate
+    on. That is the split a user would most want an interval for. The transfer test
+    takes the median calibrated quantile from the 12 splits that do have a
+    validation fold and measures what it actually covers on each held-out
+    publication.
+  prediction_before_running: >
+    Under-coverage. The publication folds move the target mean by up to a full log
+    unit, so residuals there are not exchangeable with validation residuals.
+
+judgement:
+  as_calibrated_within: 0.03     # |empirical - nominal| <= this
+  note: >
+    No interval is attached to any artifact or app output on the strength of this
+    analysis unless the coverage it measures holds on the split being served.

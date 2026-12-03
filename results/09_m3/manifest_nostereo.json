@@ -1,0 +1,67 @@
+{
+  "arms": [
+    "M3-nostereo"
+  ],
+  "environment": {
+    "desc_list_sha256": "c2f5cfec352b5ec78f981e6df71d541a45e93852d32325695e965ad561de5147",
+    "executable": ".venv/bin/python",
+    "n_desc_list": 217,
+    "packages": {
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "rdkit": "2026.3.4",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "torch": "2.6.0+cu124",
+      "xgboost": "3.3.0"
+    },
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "rdkit_version": "2026.03.4"
+  },
+  "featurisation_failures": {
+    "M3-nostereo": []
+  },
+  "implementation": "own PyTorch D-MPNN (src/cycpep/dmpnn.py); NOT the chemprop package",
+  "inputs_sha256": {
+    "cohort.csv": "d143f382bb89a19a7781333046629bb5c402493156d303c8a50c8f2dad07a8ba",
+    "configs/model.yaml": "001ae88d504f7fe0e10231ff82720e9704e58fbd48d3f7be6b47e6d485165cee",
+    "split_assignments.csv": "3f190d08a6e16a14abc33575a2e02a4c23a42add1d11900d9a9d4e351a401379"
+  },
+  "m3_config": {
+    "batch_size": 50,
+    "depth": 3,
+    "dropout": 0.0,
+    "epochs": 80,
+    "ffn_hidden": 300,
+    "ffn_layers": 2,
+    "hidden": 300,
+    "include_stereo": true,
+    "loss": "l1",
+    "lr": 0.001,
+    "patience": 15,
+    "standardise_target": true,
+    "weight_decay": 0.0
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "splits": [
+    "neardup_component_seed0",
+    "neardup_component_seed1",
+    "neardup_component_seed2",
+    "publication_holdout_2013_CHUGAI",
+    "publication_holdout_2016_Furukawa",
+    "publication_holdout_2018_Naylor",
+    "publication_holdout_2020_Townsend",
+    "publication_holdout_2021_Kelly",
+    "publication_holdout_2022_Bhardwaj",
+    "publication_holdout_2022_Taechalertpaisarn",
+    "publication_holdout_2024_Faris"
+  ]
+}

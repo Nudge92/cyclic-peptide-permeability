@@ -1,0 +1,17 @@
+{
+  "failures": [],
+  "n_cohort_ids": 6560,
+  "n_failed": 0,
+  "n_fetched_this_run": 13080,
+  "n_files_present": 13120,
+  "n_preexisting_reverified": 40,
+  "rate_limit_per_second": 8.0,
+  "seconds": 1640.1,
+  "set_sha256": "8753c6f04071be1d2736d1f31cd1e18f43c112ffb23f5691256ef648d4139744",
+  "solvents": [
+    "chcl3",
+    "h2o"
+  ],
+  "source_terms": "no open licence declared by the source; research use with citation, not redistributed (data/raw is git-ignored)",
+  "total_mb": 68.9
+}

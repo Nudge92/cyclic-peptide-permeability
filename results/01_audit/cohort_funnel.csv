@@ -1,0 +1,6 @@
+step,rows
+all entries,8466
+has PAMPA value,7298
+minus censored,6925
+minus unparseable,6925
+unique structures (InChIKey),6861
