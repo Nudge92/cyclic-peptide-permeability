@@ -205,16 +205,16 @@
   "target": {
     "anchor_id1": {
       "name": "Cyclosporine A",
-      "pampa": -6.6
+      "pampa": "withheld: one molecule's measured value (results/WITHHELD.md)"
     },
     "column": "PAMPA",
     "definition": "log10(Papp / (cm s^-1))",
     "implied_papp_if_ln": 0.0033795929693767124,
     "implied_papp_if_log10": 2.0417379446695273e-06,
-    "max": -3.9,
+    "max": "withheld: one molecule's measured value (results/WITHHELD.md)",
     "mean": -5.907566302975609,
     "median": -5.69,
-    "min": -10.0,
+    "min": "withheld: one molecule's measured value (results/WITHHELD.md)",
     "n_nonnull": 7298,
     "n_null": 1168,
     "outside_plausible_range": 0,

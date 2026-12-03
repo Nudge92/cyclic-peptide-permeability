@@ -42,8 +42,12 @@ The trained weights are withheld pending a redistribution review
 own**. The application and its gates are included and tested; running them
 requires a locally held artifact.
 
-No demonstration screenshot is included, because producing one without a
-distributable artifact would mean staging it.
+Three screenshots of the application are included
+(`docs/screenshots/`, shown in the README). They were taken from `app/app.py`
+running against a locally held artifact, with publicly known structures typed in
+by hand: no cohort molecule, no measured value and no file path appears in them.
+They are evidence that the application runs; they do not make this repository
+able to serve predictions.
 
 ## 5. Open research questions
 

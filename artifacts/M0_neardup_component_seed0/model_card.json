@@ -50,10 +50,7 @@
     "n_trees": 676,
     "source": "CycPeptMPDB v1.2, PAMPA rows only",
     "split": "neardup_component_seed0",
-    "target_range": [
-      -9.46,
-      -3.9
-    ]
+    "target_range": "withheld: both endpoints are one molecule's measured value (results/WITHHELD.md)"
   },
   "what_it_predicts": "PAMPA apparent permeability of a cyclic peptide, as log10(Papp / cm s^-1)"
 }

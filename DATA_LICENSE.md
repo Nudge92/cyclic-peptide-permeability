@@ -22,27 +22,50 @@ copyright applies. This project therefore treats the dataset as
 Instead, the sha256 of the cohort file is recorded in every manifest
 (`d143f382bb89a19a7781…`), so anyone holding the same file can confirm identity.
 
-### What aggregation does, and does not, hide
+### Where an aggregate was a single measurement — and what was redacted
 
-The rule above is "aggregates may be published, per-molecule rows may not". A
-check of the published tables shows where those two meet, and the answer is
-recorded here rather than left for a reader to find:
+The rule above is "aggregates may be published, per-molecule rows may not".
+Those two meet whenever a group holds one molecule: **an aggregate over `n = 1`
+is that molecule's measured value**, and a group's `min` or `max` is one
+molecule's measured value whatever `n` is. A check before publication found
+every such cell, and all of them were redacted from this repository. The full
+list, cell by cell, is in [`results/WITHHELD.md`](results/WITHHELD.md); in
+summary:
 
-* `results/01_audit/source_skew.csv` gives `n`, `mean`, `sd`, `min` and `max`
-  of the target for each of 41 source publications. **A group's `min` and `max`
-  are each one molecule's measured value**, and for the five publications with
-  `n <= 3` the whole group is recoverable from `n`, `mean`, `min` and `max`
-  (`2015_Lewis` has `n = 1`, so its mean *is* that measurement).
-* `results/11_subgroups/subgroups.csv` and `subgroups_paired3d.csv` report
-  `y_mean` per (split, subgroup) cell. **Five cells have `n = 1`**, so their
-  `y_mean` is a single measurement: -5.63, -6.81, -6.10, -6.39 and -5.05.
+| File | Cells redacted |
+|---|---|
+| `results/01_audit/source_skew.csv` | `min` and `max` for all 41 publications; `mean` for the one publication with `n = 1` |
+| `results/02_cohort/source_counts.csv` | `mean` for the one publication with `n = 1` |
+| `results/11_subgroups/subgroups.csv`, `subgroups_paired3d.csv` | `y_mean` in every row of the five (split, subgroup) cells with `n = 1` |
+| `results/01_audit/summary.json` | `target.min`, `target.max`, and the Cyclosporine A anchor value |
+| `results/01_audit/censoring_note_text.csv` | the four source notes that describe one molecule each |
+| `artifacts/.../model_card.json`, `docs/MODEL_CARD.md` | the fitted target range |
 
-None of these values carries a structure, an identifier or a molecule name; each
-is attributable only to a source publication, which is where the measurement was
-originally reported. They are of the order of tens of numbers out of 6,861, so
-they are not a usable portion of the dataset. They are listed because "no
-individual measurements are published" would otherwise be a stronger claim than
-the files support.
+Each redacted cell holds the literal string `withheld` (or a short marker in
+JSON) rather than a blank, so a reader can tell a withheld value from one that
+was never computed. **The redaction is to this public repository only** — the
+private research copies are unchanged, which is why no reported metric and no
+figure moves: nothing in this repository reads a redacted cell, and the
+regenerated figures are byte-identical.
+
+What is still published, and why it is not an individual measurement:
+
+* `mean` and `sd` for groups with `n >= 2`, and the cohort `mean`, `median` and
+  `std` over 7,298 rows. A mean over two or more molecules is not any one
+  molecule's value, and with `min` and `max` gone a small group can no longer be
+  reconstructed from it.
+* One `(split, subgroup)` cell with `n = 2` (`random_group_structure_seed1`,
+  `nn_sim 0.0-0.6`). Its `y_mean` is the mean of two measurements; neither is
+  recoverable from it.
+* `mae` and `bias` for the `n = 1` cells. For a single row `bias` is
+  `predicted − observed`, and the prediction is not published, so the
+  observation cannot be recovered from it.
+* `max_abs_diff` in `results/01_audit/assay_paired_disagreement.csv`: the
+  largest *disagreement* between two assays over 41–256 paired molecules, not a
+  permeability value.
+* Descriptor ranges (molecular weight, ring size, amide count, heavy atoms).
+  These are computed from structure, not measured, and the served input gate
+  needs them.
 
 ## 2. CycPeptMPDB-4D (MD trajectories) — CC BY 4.0
 
@@ -73,12 +96,17 @@ settings — no trees, no coefficients) and `ad_support_reference.npz` (16 scala
 ranges, no fingerprints). The consequence is that this repository cannot run
 inference; that is stated in the README rather than papered over with a stub.
 
-Inspection of that reference shows it contains Morgan fingerprints
+Inspection of the withheld reference shows it contains Morgan fingerprints
 (5,832 × 2,048 bits), the element set, the heavy-atom range and the label
-**range only** (`y_min = -9.46`, `y_max = -3.90`) — no SMILES and no individual
-measurements. Morgan fingerprints are hash-based, so structure recovery is not
-practical, and without fingerprint–label pairs the dataset cannot be
-reconstructed.
+**range only** — no SMILES and no per-molecule label. Morgan fingerprints are
+hash-based, so structure recovery is not practical, and without
+fingerprint–label pairs the dataset cannot be reconstructed. That label range is
+two individual measurements, so it is **redacted from the published metadata**:
+`model_card.json` and `MODEL_CARD.md` now carry a marker in place of the two
+numbers (see [`results/WITHHELD.md`](results/WITHHELD.md)). The published
+`ad_support_reference.npz` holds 16 scalars, all of them *computed descriptor*
+ranges (molecular weight, ring size, amide count, heavy atoms) that the input
+gate needs, and no measured permeability value at all.
 
 Even so, a model fitted on a dataset with no redistribution grant may be read as
 a derivative of it. **This repository therefore withholds the weights until that

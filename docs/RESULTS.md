@@ -3,7 +3,7 @@
 Every number here comes from a CSV in `results/`, assembled from on-disk
 experiment outputs. No retraining was done to produce this document.
 
-## 1. The 4D hypothesis was rejected
+## 1. Adding 4D ensemble features did not improve predictive performance
 
 Matched cohort (rows with trajectories in **both** solvents), 16 splits,
 median over 3 seeds. `results/summary/metrics.csv`, tag `_paired4d`.
@@ -28,9 +28,13 @@ separates.
 | M4-delta — solvent response | 0.3660 | +0.0185 | +0.0207 |
 | median baseline | 0.5707 | | |
 
-All seven 3D arms are worse than the 2D reference, and performance degrades
-**monotonically** as more 3D information is added. The solvent-response
-features — the ones the hypothesis rested on — are the worst.
+All seven 3D arms score worse than the 2D reference here, and MAE rises as more
+3D information is added. That ordering is seven arms in one condition — an
+ordering observed, not a dose-response established — and the group bootstrap
+separates the individual arms from M1 on between 0 and 9 of the 16 splits
+(column in `comparisons_paired4d.csv`). What this table supports is "no 4D arm
+improved on 2D". The solvent-response features — the ones the hypothesis rested
+on — are the worst-scoring arms measured here.
 
 ## 2. Fusion does not clearly beat the best single branch
 

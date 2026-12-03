@@ -84,6 +84,14 @@ project treats it as not redistributable. See
 `results/WITHHELD.md`. Only aggregate tables are published; no row here pairs a
 molecular identifier with a measurement.
 
+An aggregate stops hiding a measurement when its group holds one molecule, and a
+group's `min` or `max` is one molecule's value at any group size. Every such cell
+was found and redacted before publication — 168 cells in 8 files, each replaced
+by the marker `withheld` and listed one by one in
+[`results/WITHHELD.md`](results/WITHHELD.md). No figure and no reported metric
+depends on a redacted cell: the four figures regenerate byte-identically after
+the redaction.
+
 ---
 
 ## Models
@@ -173,7 +181,7 @@ per-split comparison on identical rows
 split and is separated by the group bootstrap on **0 of 20** splits when every
 seed pair must agree.
 
-### 3. The 3D hypothesis was rejected, and the damage is monotone
+### 3. Adding 3D ensemble features did not improve predictive performance
 
 ![Delta MAE of the 3D and 4D arms](figures/02_delta_mae_3d_4d.png)
 
@@ -193,17 +201,21 @@ both solvents, seeds 0-2. Source: `results/05_tabular/metrics_paired4d.csv` and
 | M4-delta | 0.3660 | 0.4866 | 0.6059 | 0.7251 | +0.0207 | 7/16 |
 | median baseline | 0.5707 | 0.7627 | -0.0750 | n/a | | |
 
-Every 3D arm is worse than the 2D reference, and the paired loss grows with the
-number of 3D columns added (Spearman rho = +0.91 across the seven MD arms). The
-solvent-response features - the ones the hypothesis rested on - are among the
-worst.
+In this condition every 3D arm scores worse than the 2D reference, and the
+paired loss increases with the number of 3D columns added (Spearman
+rho = +0.91). That rho is seven arms in one condition: an ordering observed
+here, not a dose-response established. The group bootstrap separates individual
+arms from M1 on 0/16 splits (M4-static) to 9/16 (M4-ensemble, M4-all3d), so what
+this table supports is "no arm improved on 2D", not a measured size for each
+gap. The solvent-response features - the ones the hypothesis rested on - are
+among the worst-scoring arms here.
 
 The single-conformer arms were tested separately, on a different row set:
 *condition `paired3d`, **19** split definitions,
 `results/05_tabular/comparisons_paired3d.csv`.* There, `M1+geom` (33 geometry
 columns) is **worse** than M1 by +0.0247 MAE on the median split and separated
-on all seed pairs of **10 of 19** splits. It is the clearest 3D effect in the
-project, and it points the wrong way.
+on all seed pairs of **10 of 19** splits. It is the clearest 3D effect measured
+in this project, and it points the wrong way.
 
 ### 4. Ensembles and fusion did not improve on the best single branch
 

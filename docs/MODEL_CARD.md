@@ -15,7 +15,7 @@ Not cellular uptake, not Caco-2, not oral bioavailability.
 | Trees | 676 |
 | Representation | RDKit 2D descriptors + chirality-aware Morgan fingerprint |
 | Algorithm | XGBoost, one a-priori configuration (no hyperparameter search) |
-| Target range seen | [−9.46, −3.90] |
+| Target range seen | **withheld** — the two endpoints are each one molecule's measured value ([`results/WITHHELD.md`](../results/WITHHELD.md)) |
 
 ## Measured performance — one held-out split
 

@@ -1,4 +1,4 @@
-# Ablation study — where the hypothesis broke
+# Ablation study — the hypothesis was not supported
 
 The hypothesis: *solvent-dependent 3D/4D structural information improves
 generalisation*. It was tested four ways. None showed an improvement.
@@ -17,9 +17,10 @@ generalisation*. It was tested four ways. None showed an improvement.
 
 ## 2. 4D (MD trajectory) ablation
 
-16 splits × 3 seeds, median. All seven 3D arms are worse than the 2D reference,
-and the degradation is **monotone** in how much 3D information is added. Full
-table in `RESULTS.md` §1; chart in `figures/02_delta_mae_3d_4d.png`.
+16 splits × 3 seeds, median. All seven 3D arms score worse than the 2D
+reference, and MAE rises as more 3D information is added — an ordering over
+seven arms in one condition, not a dose-response established. Full table in
+`RESULTS.md` §1; chart in `figures/02_delta_mae_3d_4d.png`.
 
 ## 3. Single-conformer 3D ablation
 
@@ -37,8 +38,10 @@ table in `RESULTS.md` §1; chart in `figures/02_delta_mae_3d_4d.png`.
 | M1+water | 0.4016 |
 | M4geom | 0.4060 |
 
-M1+geom differs from M1 by **0.0001**. Adding real conformer geometry changes
-nothing.
+M1+geom differs from M1 by **0.0001** — two orders of magnitude below the
+same-seed refit jitter (0.0147), so this comparison cannot separate the two
+arms. On this data, adding real conformer geometry made no measurable
+difference; it does not follow that conformer geometry carries no information.
 
 ## 4. Removing M4 from the fusion — a confound-free ablation
 

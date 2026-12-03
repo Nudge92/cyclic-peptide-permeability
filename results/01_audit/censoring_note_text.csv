@@ -20,7 +20,7 @@ permeability -10 is the value described in the original paper,2
 < -6.9,2
 BLOD is the value described in the original paper (permeability was set to -10 by CycPeptMPDB),2
 permeability assay was not tested due to low aqueous solubility (permeability was set to -10 by CycPeptMPDB),2
-< -7.03,1
-was insoluble and could not be tested for permeability (permeability was set to -10 by CycPeptMPDB),1
-Poor recovery (permeability was set to -10 by CycPeptMPDB),1
-a low permeability at pH = 6.8 of <-6.55 logPe was measured in the PAMPA assay,1
+withheld: this note describes a single molecule,1
+withheld: this note describes a single molecule,1
+withheld: this note describes a single molecule,1
+withheld: this note describes a single molecule,1
