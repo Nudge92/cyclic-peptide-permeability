@@ -467,7 +467,9 @@ PYTHONPATH=src streamlit run app/app.py
 ```
 
 Both need `artifacts/M0_neardup_component_seed0/model.joblib` and
-`ad_reference.npz`, which this repository does not ship. See below.
+`ad_reference.npz`, which this repository does not ship. See below -
+[The application, running locally](#the-application-running-locally) shows what
+the page does once those two files are in place.
 
 ### Reproduce the pipeline
 
@@ -530,6 +532,12 @@ benchmark average. Source: `artifacts/M0_neardup_component_seed0/model_card.json
 |---:|---|---:|---:|---:|---:|
 | **0.3385** | 0.3129 - 0.3654 | 0.4767 | 0.6789 | 0.8307 | 0.6657 |
 
+The `limits` list inside that same `model_card.json` quotes
+`publication_holdout_2013_CHUGAI` as "MAE 1.96 vs 0.97". That is the **mean**
+over the three seeds; [Results section 1](#results) quotes the **median** of the
+same three runs, 1.9823. Two conventions, both stated, neither adjusted to match
+the other.
+
 ### What the served model does before it answers
 
 `src/cycpep/predict.py` and `app.py`:
@@ -553,6 +561,55 @@ benchmark average. Source: `artifacts/M0_neardup_component_seed0/model_card.json
 
 The support judgement never changes `ok` and never changes `value`. It is a
 separate statement about whether that number is supported by anything measured.
+
+### The application, running locally
+
+The screenshots below were taken from `app/app.py` running on a machine that
+holds the withheld weights. They are in the repository because the repository
+cannot produce them.
+
+**What a clone of this repository gives you:** every script, the model and
+feature code, all result CSVs, the four figures and the script that redraws
+them, the test suite, and the deployment metadata (`model_card.json`,
+`schema.json`, `model.json`, `ad_support_reference.npz`).
+
+**What it does not give you:** `model.joblib` and `ad_reference.npz`. Without
+those two files `Predictor.available()` finds nothing and the page stops at *"No
+exported model found."* It does not fall back to a stub and it does not return a
+number. Inference is a **local** capability of this project, not a public one,
+and these screenshots are the evidence for the part you cannot run.
+
+**A single prediction.**
+
+![The application returning a prediction](docs/screenshots/app_01_predict.png)
+
+The input is cyclosporine A, a marketed drug whose structure is public. The page
+returns the value, the unit it is in, the conversion to Papp, and the Tanimoto
+similarity to the nearest training molecule. That last number is **0.896** here,
+so this is nearly a lookup rather than a generalisation - the page reports it
+instead of hiding it. The sidebar names the arm, the split it was fitted on, and
+the held-out MAE with its 95 % CI, so no number on the page is quoted without
+its condition.
+
+**An input the model refuses.**
+
+![The element gate refusing an input](docs/screenshots/app_02_refusal.png)
+
+A silicon-containing molecule is refused outright, not flagged. The Morgan
+fingerprint has no bit for silicon, so a similarity check cannot see the
+problem; that is why the element gate runs before the similarity gate.
+
+**A list.**
+
+![Batch prediction over four inputs](docs/screenshots/app_03_batch.png)
+
+Four inputs: three answered, one refused, each with its nearest-neighbour
+similarity - 0.896 for the cyclic peptide, 0.283 for a generic cyclic
+tetraglycine, 0.146 for caffeine. A prediction at 0.146 similarity is an
+extrapolation, and the column says so on the same row as the number.
+
+No cohort molecule and no measured permeability value appears in any of these
+screenshots. Every input was typed in by hand from a public reference structure.
 
 ---
 
@@ -652,6 +709,8 @@ results/         aggregate result tables, laid out exactly as the pipeline wrote
 figures/         the four figures, regenerated from results/ by make_figures.py
 docs/            ARCHITECTURE, DATA, RESULTS, ABLATION_STUDY, REPRODUCIBILITY,
                  MODEL_CARD, LIMITATIONS, DEVELOPMENT_LOG, NOT_GENERATED
+docs/screenshots/  three captures of app/app.py running locally; not generated
+                 by any script in this repository
 artifacts/       metadata of the deployed arm; the weights are withheld
 ```
 

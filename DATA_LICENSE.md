@@ -22,6 +22,28 @@ copyright applies. This project therefore treats the dataset as
 Instead, the sha256 of the cohort file is recorded in every manifest
 (`d143f382bb89a19a7781…`), so anyone holding the same file can confirm identity.
 
+### What aggregation does, and does not, hide
+
+The rule above is "aggregates may be published, per-molecule rows may not". A
+check of the published tables shows where those two meet, and the answer is
+recorded here rather than left for a reader to find:
+
+* `results/01_audit/source_skew.csv` gives `n`, `mean`, `sd`, `min` and `max`
+  of the target for each of 41 source publications. **A group's `min` and `max`
+  are each one molecule's measured value**, and for the five publications with
+  `n <= 3` the whole group is recoverable from `n`, `mean`, `min` and `max`
+  (`2015_Lewis` has `n = 1`, so its mean *is* that measurement).
+* `results/11_subgroups/subgroups.csv` and `subgroups_paired3d.csv` report
+  `y_mean` per (split, subgroup) cell. **Five cells have `n = 1`**, so their
+  `y_mean` is a single measurement: -5.63, -6.81, -6.10, -6.39 and -5.05.
+
+None of these values carries a structure, an identifier or a molecule name; each
+is attributable only to a source publication, which is where the measurement was
+originally reported. They are of the order of tens of numbers out of 6,861, so
+they are not a usable portion of the dataset. They are listed because "no
+individual measurements are published" would otherwise be a stronger claim than
+the files support.
+
 ## 2. CycPeptMPDB-4D (MD trajectories) — CC BY 4.0
 
 | | |
